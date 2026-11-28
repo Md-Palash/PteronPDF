@@ -1,0 +1,31 @@
+PteronPDF
+Copyright (C) 2026 Md Palash Mia <palashonwork@gmail.com>
+
+PteronPDF is free software, licensed under the GNU General Public License version 3
+(see LICENSE). It is distributed WITHOUT ANY WARRANTY.
+
+It links against MuPDF, which is licensed under the GNU Affero General Public License
+version 3 (AGPL-3.0). Because of that, the complete app, as distributed, must also be made
+available under the terms of the AGPL-3.0 for users who interact with it, and its full
+source code is available at https://github.com/Md-Palash/PteronPDF . GPL-3.0 section 13
+explicitly allows this combination.
+
+Third-party components
+----------------------
+Library                                   License
+MuPDF (com.artifex.mupdf:fitz)            AGPL-3.0     https://mupdf.com
+AndroidX (core, activity, lifecycle,      Apache-2.0   https://developer.android.com/jetpack
+  splashscreen, profileinstaller)
+Jetpack Compose (ui, foundation,          Apache-2.0
+  material3, animation)
+Kotlin standard library / coroutines      Apache-2.0   https://kotlinlang.org
+
+Fonts (bundled or fetched at build time by tools/fetch_fonts.py)
+Inter, Outfit, Lato, Playfair Display,    SIL Open Font License 1.1
+  Cinzel, Playwrite US
+Roboto                                    Apache-2.0
+(Aptos is NOT bundled: it is a proprietary Microsoft font.)
+
+Full texts: GPL-3.0 and AGPL-3.0 at https://www.gnu.org/licenses/ ,
+Apache-2.0 at https://www.apache.org/licenses/LICENSE-2.0 ,
+OFL-1.1 at https://openfontlicense.org .

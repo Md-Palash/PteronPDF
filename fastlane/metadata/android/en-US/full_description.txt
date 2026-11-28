@@ -1,0 +1,31 @@
+PteronPDF is a fast, lightweight PDF reader with proper markup tools. It has no ads, no tracking and no internet access.
+
+Reading
+• Smooth scrolling, pinch to zoom in and out, double-tap to reset
+• Book mode with a page-turn effect
+• Search inside the document
+• Jump to any page by typing its number, or use the page grid
+• Open several PDFs at once and switch between them with tabs
+• Remembers where you stopped reading
+
+Markup
+• Pen, highlighter, line, curve, arrow, square, circle
+• Text comments
+• Select, move, resize and erase marks; undo and redo
+• Marks are saved into the PDF itself, so other viewers show them
+
+Tools
+• Delete pages from a PDF
+• Images to PDF: turn photos and scans into a PDF
+• Save in place or save a copy
+
+Look and feel
+• Light and dark themes, a custom colour, several fonts
+• Eye protection with an adjustable warm tone
+• Keep-screen-awake option
+
+Privacy
+PteronPDF does not collect or send any data and has no INTERNET permission. Your files stay on your phone. It uses the system file picker; an optional "On this phone" list needs file access, which you can decline.
+
+Open source
+Licensed under GPL-3.0. PDF rendering uses MuPDF (AGPL-3.0). Source code and issues: https://github.com/Md-Palash/PteronPDF

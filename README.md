@@ -1,35 +1,54 @@
-# PteronPDF for Android
+# PteronPDF
 
-Kotlin + Jetpack Compose port of the desktop app. Open in Android Studio (Ladybug+), let Gradle sync, run.
+A fast, lightweight, private PDF reader and markup tool for Android. No ads, no tracking, no internet permission.
+
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.md_palash.pdfreader/)
+&nbsp;[**Download the APK**](https://github.com/Md-Palash/PteronPDF/releases/latest)
+
+> The F-Droid badge works once the app is accepted there. Until then use the APK from GitHub Releases.
+
+## Features
+- Smooth reading, pinch zoom in/out, search, jump to a page, page grid, remembers where you stopped
+- Book mode with a page-turn effect
+- Several PDFs open at once (tabs)
+- Pen, highlighter, line, curve, arrow, square, circle and text comments; select, move, resize, erase, undo/redo.
+  Marks are saved into the PDF itself
+- Delete pages, images to PDF, save in place or as a copy
+- Themes with a custom colour, fonts, eye protection
+
+## Screenshots
+Add yours to `fastlane/metadata/android/en-US/images/phoneScreenshots/` and `docs/screenshots/`, then link them here:
+
+| | | |
+|---|---|---|
+| ![](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) |
+
+## Install
+- **GitHub Releases:** download `PteronPDF-vX.Y.Z.apk` and its `.sha256` file from the [latest release](https://github.com/Md-Palash/PteronPDF/releases/latest).
+  Verify: `sha256sum -c PteronPDF-vX.Y.Z.apk.sha256` (Linux/macOS) or `certutil -hashfile PteronPDF-vX.Y.Z.apk SHA256` (Windows) and compare.
+- **F-Droid:** once listed (see badge above). F-Droid and GitHub APKs are signed with different keys, so choose one source and stay with it.
+
+## Build
+JDK 17 and the Android SDK are needed.
+
+```
+./gradlew :app:assembleDebug                      # debug APK, one per CPU type
+./gradlew :app:assembleRelease -PuniversalApk=true  # one APK for all CPUs (unsigned without a keystore)
+```
+Optional fonts (Playfair, Cinzel, Roboto, Playwrite): `pip install fonttools && python3 tools/fetch_fonts.py`
+(commit the result so offline builds, such as F-Droid's, include them).
 
 ## Architecture
-- `pdf/PdfEngine` – MuPDF. ONE worker thread owns the document; the file is read on demand through a seekable stream.
-  Markup made in a session is written into the PDF only when you save.
-- `pdf/Markup`, `pdf/Geom` – markup model (page coordinates, widths/sizes in PDF points) and the geometry that makes
-  every mark selectable, movable and resizable (hit-testing, handles, move).
-- `pdf/ReaderViewModel` – state, undo/redo (add / remove / edit), search, save. Bitmap LRU capped at 1/8 of the heap.
-- `ui/PageList` – lazy page list; pinch = GPU scale while fingers move, one crisp re-render on release.
-- `ui/MarkupOverlay` – paints all markup as vectors and handles pen, text highlight, line, curve, arrow, square, circle,
-  comments, eraser and select/move/resize.
-- `ui/ReaderScreen` – fixed top bar (search, page n/N, menu), small edit button, slide-up editing card.
-- `ui/SettingsScreen`, `ui/Cards` – grouped settings cards (Appearance / Reading / About).
-- `theme/Fonts` – fonts are looked up by file name in `res/font` (`<name>_regular`, `<name>_bold`); only fonts that
-  exist are offered. `tools/fetch_fonts.py` fetches and trims the Google ones in CI.
-- No storage permission (system picker), no icon library (hand-drawn icons), per-ABI APKs.
+- `pdf/PdfEngine` – MuPDF. One worker thread owns the document; markup is written into the PDF only when you save.
+- `pdf/Markup`, `pdf/Geom` – markup model and geometry (hit-testing, handles, move).
+- `pdf/ReaderViewModel` – state, undo/redo, search, save; page-image cache capped at 1/8 of the heap.
+- `ui/PageList`, `ui/BookView` – scrolling reader and book mode. `ui/MarkupOverlay` – draws and edits marks.
+- `ui/ReaderScreen`, `ui/Tabs`, `ui/SettingsScreen`, `ui/Cards` – screens and components.
+- `theme/Fonts` – fonts are looked up by name in `res/font`; only fonts that exist are offered.
 
-## Fonts
-Bundled: Inter, Outfit, Lato. CI fetches Playfair, Cinzel, Roboto and Playwrite US (Latin only, ~25 KB per file).
-Aptos is a Microsoft font with its own licence and is not on Google Fonts: add `aptos_regular.ttf` / `aptos_bold.ttf`
-to `res/font` yourself and it shows up in the list.
-
-## Verify first (written without compiling)
-MuPDF Java signatures: `AndroidDrawDevice.drawPage(Page, Matrix)`, `PDFPage.deleteAnnotation`, `Page.search` (Quad[][]),
-`Page.toStructuredText()` + `StructuredText.highlight(Point, Point)`, `PDFAnnotation.setQuadPoints(Quad[])`,
-`doc.save` option string. Check against the fitz version in app/build.gradle.kts.
+## Privacy
+No data is collected. See [PRIVACY.md](PRIVACY.md).
 
 ## License
-MuPDF is AGPL (PyMuPDF is too). Closed-source/Play distribution needs an Artifex commercial license or an open-source release.
-
-## Build the APK on GitHub
-Push to `main` -> Actions tab -> "Build APK" -> open the run -> download the `PteronPDF-debug` artifact.
-(Debug-signed APK, installable directly. A Play Store release needs your own keystore.)
+GPL-3.0-only, see [LICENSE](LICENSE) and [NOTICE](NOTICE). PDF rendering uses MuPDF (AGPL-3.0), whose terms also apply to the combined app;
+the full source is here. Copyright (C) 2026 Md Palash Mia.

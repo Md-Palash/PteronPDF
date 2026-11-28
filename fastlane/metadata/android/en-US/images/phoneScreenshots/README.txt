@@ -1,0 +1,3 @@
+Add 2-8 phone screenshots here (PNG or JPG, portrait, e.g. 1080x2400), named 1.png, 2.png, ...
+Suggested: home screen, reading a PDF, the markup card, book mode, settings, images-to-PDF, several PDFs in tabs.
+Delete this README.txt once you have added them. The same files can be copied to docs/screenshots/ for the website.

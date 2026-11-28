@@ -4,22 +4,43 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// One universal APK (website release, F-Droid) when built with -PuniversalApk=true; otherwise one small APK per CPU type.
+val universalApk = providers.gradleProperty("universalApk").orNull == "true"
+
+// Release signing comes from the environment (CI) or from gradle properties (~/.gradle/gradle.properties); never from the repo.
+val keystoreFile = System.getenv("KEYSTORE_FILE") ?: providers.gradleProperty("RELEASE_STORE_FILE").orNull
+val keystorePassword = System.getenv("KEYSTORE_PASSWORD") ?: providers.gradleProperty("RELEASE_STORE_PASSWORD").orNull
+val keyAliasName = System.getenv("KEY_ALIAS") ?: providers.gradleProperty("RELEASE_KEY_ALIAS").orNull
+val keyPasswordValue = System.getenv("KEY_PASSWORD") ?: providers.gradleProperty("RELEASE_KEY_PASSWORD").orNull
+val canSignRelease = keystoreFile != null && keystorePassword != null && keyAliasName != null && keyPasswordValue != null
+
 android {
     namespace = "app.pteronpdf"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.pteronpdf"
+        applicationId = "com.md_palash.pdfreader"
         minSdk = 21
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 1
+        versionName = "1.0.0"
         // UI is English only: drop the translated strings that Material/AndroidX bring along.
         resourceConfigurations += listOf("en")
     }
 
+    signingConfigs {
+        if (canSignRelease) create("release") {
+            storeFile = file(keystoreFile!!)
+            storePassword = keystorePassword
+            keyAlias = keyAliasName
+            keyPassword = keyPasswordValue
+        }
+    }
+
     buildTypes {
         release {
+            // Unsigned when no keystore is given (F-Droid signs its own builds; local builds just come out unsigned).
+            if (canSignRelease) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -55,7 +76,7 @@ android {
     //   x86_64, x86 = Chromebooks, emulators, a few tablets
     splits {
         abi {
-            isEnable = true
+            isEnable = !universalApk
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
             isUniversalApk = false
@@ -91,5 +112,5 @@ dependencies {
 
     // Same engine family as PyMuPDF on desktop -> identical rendering,
     // search, annotations and save behaviour. (AGPL — see README.)
-    implementation("com.artifex.mupdf:fitz:1.24.+")
+    implementation("com.artifex.mupdf:fitz:1.24.10")
 }

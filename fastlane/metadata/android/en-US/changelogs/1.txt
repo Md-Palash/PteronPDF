@@ -1,0 +1,1 @@
+First release: PDF reader with pen, highlighter, shapes and comments saved into the PDF, book mode, tabs for several PDFs, page delete, images to PDF, themes and eye protection. No ads, no tracking, no internet permission.
